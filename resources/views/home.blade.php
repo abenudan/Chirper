@@ -6,8 +6,18 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <div class="max-w-xl mx-auto mt-10">
-        <h1 class="text-2xl font-bold mb-4">Chirper</h1>
+<div class="mb-4 flex gap-3 items-center">
+    @auth
+        <span>Welcome, {{ auth()->user()->name }}!</span>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="text-red-500">Logout</button>
+        </form>
+    @else
+        <a href="{{ route('login') }}" class="text-blue-500">Login</a>
+        <a href="{{ route('register') }}" class="text-blue-500">Register</a>
+    @endauth
+</div>
          <x-notification />
 <form method="POST" action="/chirps" class="mb-6">
     @csrf
