@@ -18,7 +18,7 @@ class HomeController extends Controller
             'chirps' => $chirps,
         ]);
     }
-   public function store(Request $request)
+public function store(Request $request)
 {
     $validated = $request->validate([
         'message' => 'required|string|max:255',
@@ -27,10 +27,9 @@ class HomeController extends Controller
         'message.max' => 'Chirps must be 255 characters or less.',
     ]);
 
-    Chirp::create([
-        'message' => $validated['message'],
-        'user_id' => null,
-    ]);
+    $chirp = new Chirp($validated);
+    $chirp->user_id = auth()->id();
+    $chirp->save();
 
     return redirect('/')->with('success', 'Chirp posted!');
 }
