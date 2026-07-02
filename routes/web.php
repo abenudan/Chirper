@@ -12,11 +12,11 @@ Route::post('/login', AuthenticatedSessionController::class)->middleware('guest'
 Route::post('/logout', LogoutController::class)->name('logout')->middleware('auth');
 Route::view('/register', 'auth.register')->name('register')->middleware('guest');
 Route::post('/register', RegisteredUserController::class)->middleware('guest');
+Route::get('/', [HomeController::class, 'index']);
 Route::middleware('auth')->group(function () {
     Route::post('/chirps', [HomeController::class, 'store']);
+    Route::get('/chirps/{chirp}/edit', [HomeController::class, 'edit']);
+    Route::put('/chirps/{chirp}', [HomeController::class, 'update']);
+    Route::delete('/chirps/{chirp}', [HomeController::class, 'destroy']);
 });
-Route::get('/', [HomeController::class, 'index']);
-Route::get('/chirps/{chirp}/edit', [HomeController::class, 'edit']);
-Route::put('/chirps/{chirp}', [HomeController::class, 'update']);
-Route::delete('/chirps/{chirp}', [HomeController::class, 'destroy']);
 

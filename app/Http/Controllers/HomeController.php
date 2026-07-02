@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Chirp;
-
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     //
+    use AuthorizesRequests;
       public function index()
     {
         $chirps = Chirp::latest()->get();
@@ -35,6 +36,8 @@ public function store(Request $request)
 }
 public function edit(Chirp $chirp)
 {
+    $this->authorize('update', $chirp);
+
     return view('chirps.edit', [
         'chirp' => $chirp,
     ]);
@@ -42,6 +45,8 @@ public function edit(Chirp $chirp)
 
 public function update(Request $request, Chirp $chirp)
 {
+    $this->authorize('update', $chirp);
+
     $validated = $request->validate([
         'message' => 'required|string|max:255',
     ], [
@@ -56,6 +61,8 @@ public function update(Request $request, Chirp $chirp)
 
 public function destroy(Chirp $chirp)
 {
+    $this->authorize('delete', $chirp);
+
     $chirp->delete();
 
     return redirect('/')->with('success', 'Chirp deleted!');
